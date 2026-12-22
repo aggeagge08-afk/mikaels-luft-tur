@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8">
+<title>Mikaels luft tur</title>
+<meta name="description" content="Sju frågor om dagen. Ju ovanligare svar, desto högre flyger Mikael."><meta name="robots" content="noindex"><meta property="og:title" content="Mikaels luft tur"><meta property="og:description" content="Sju frågor om dagen. Ju ovanligare svar, desto högre flyger Mikael.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1c1740;--paper:#fffdf6;--red:#d92b2b;--yolk:#ffc629;--soft:#ebe6f5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#79cbe0;color:var(--ink);font:500 16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+#sky,#stars,#world{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#stars{opacity:0}
+#world>*{position:absolute;left:0;top:0;will-change:transform}
+#ground{width:100%;height:46vh}
+#ground svg{width:100%;height:100%;display:block}
+.mark{color:#fff;font-weight:800;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:8px;text-shadow:0 1px 3px #1c174099}
+.mark::before{content:"";width:34px;height:3px;background:#fff;border-radius:2px}
+#balloon{position:fixed;pointer-events:none;height:min(66vh,620px);right:12vw;top:15vh}
+#balloon svg{height:100%;display:block;overflow:visible}
+@media(prefers-reduced-motion:no-preference){#balloon svg{animation:sway 6s ease-in-out infinite alternate;transform-origin:50% 20%}}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg) translateY(-8px)}}
+#alt{position:fixed;right:16px;top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:6px 14px;font:400 24px/1.2 "Bagel Fat One",Figtree,sans-serif;font-variant-numeric:tabular-nums}
+main{position:fixed;left:max(4vw,16px);top:0;bottom:0;width:min(440px,calc(100vw - 32px));display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+#card{pointer-events:auto;background:var(--paper);border-radius:26px;padding:24px;box-shadow:0 8px 0 #1c174033;max-height:calc(100% - 80px);overflow-y:auto}
+h1,h2{font-family:"Bagel Fat One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:52px;color:var(--red)}h2{font-size:28px}
+p{margin:10px 0}
+button{font:800 17px/1.2 Figtree,system-ui,sans-serif;min-height:48px;padding:10px 18px;border:0;border-radius:14px;background:var(--red);color:#fff;cursor:pointer}
+button.b{background:var(--soft);color:var(--ink)}
+button:hover{filter:brightness(1.07)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #2a55d6;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row>*{flex:1 1 auto}
+input{width:100%;font:700 20px Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:11px 14px;margin-top:14px}
+#bag{width:100%;margin-top:10px;text-align:left;font-size:15px;font-weight:700}
+#bag[aria-pressed=true]{background:var(--yolk)}
+.top{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--red);transform-origin:left}
+#msg{min-height:24px;margin:8px 0 0;font-weight:700;color:#b01c1c}
+.big{font:400 40px/1.1 "Bagel Fat One",Figtree,sans-serif;color:var(--red);margin:4px 0}
+.pic{float:right;width:112px;height:110px;margin:-4px 0 4px 12px;background:#bfe6ee;border-radius:20px}
+.hint{color:#5a5480;margin:6px 0 0}
+ol{list-style:none;margin:14px 0 0;padding:0}
+ol li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0;border-top:2px solid var(--soft)}
+ol li small{grid-column:1/-1;font-size:14px;color:#5a5480}
+ol b{overflow-wrap:anywhere}
+.lv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin:14px 0 0;font-weight:700}
+.lv i{height:12px;border-radius:6px;background:var(--red)}
+.fired{grid-column:1/3;color:#b01c1c}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media(max-width:760px){
+main{justify-content:flex-start;top:62px;left:16px}
+#card{padding:18px;border-radius:22px;max-height:calc(100% - 16px)}
+#balloon{height:44vh;top:auto;bottom:2vh;right:auto;left:50%;transform:translateX(-50%)}
+#card.tall~*{display:none}
+h1{font-size:42px}h2{font-size:24px}.big{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}}
+</style></head><body>
+<div id="sky"></div><canvas id="stars"></canvas>
+<div id="world"><div id="ground"><svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 190Q180 90 380 170T760 130T1200 180V400H0Z" fill="#5fa9a4"/>
+<path d="M0 240Q260 170 520 230T1200 210V400H0Z" fill="#2f7f73"/>
+<g id="trees"></g><path d="M0 330Q320 280 640 325T1200 305V400H0Z" fill="#1d5a4c"/>
+<g transform="translate(150 262)"><path d="M0 24h84v52H0z" fill="#b3261e"/><path d="M52 24h32v52H52z" fill="#8f1a17"/><path d="M-8 28 42-8l50 36z" fill="#2a2347"/><path d="M12 40h18v16H12zM60 40h14v16H60z" fill="#ffe08a"/><path d="M34 46h12v30H34z" fill="#fff"/></g>
+</svg></div></div>
+<div id="balloon"><svg viewBox="0 0 300 474" role="img" aria-label="Mikael, tecknad, vinkar från en röd luftballong">
+<defs><clipPath id="c"><path d="M150 6C62 6 12 70 12 140c0 66 62 106 104 152h68c42-46 104-86 104-152C288 70 238 6 150 6Z"/></clipPath></defs>
+<g clip-path="url(#c)"><path d="M0 0h300v300H0z" fill="#d92b2b"/>
+<path d="M150 0C70 40 66 220 128 300h44C234 220 230 40 150 0Z" fill="#ffc629"/><path d="M150 0C118 50 116 220 142 300h16C184 220 182 50 150 0Z" fill="#fffdf6"/>
+<path d="M0 128q37 30 75 0t75 0 75 0 75 0v34q-37 30-75 0t-75 0-75 0-75 0Z" fill="#274690"/>
+<g fill="#fffdf6"><circle cx="38" cy="160" r="8"/><circle cx="112" cy="132" r="8"/><circle cx="188" cy="160" r="8"/><circle cx="262" cy="132" r="8"/></g>
+<path d="M210 0c60 60 50 200-40 300h130V0Z" fill="#1c1740" opacity=".18"/><path d="M62 60q-34 40-24 86" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".55"/></g>
+<path d="M116 292 100 410M184 292l16 118" stroke="#1c1740" stroke-width="3"/>
+<g><path d="M184 392q30-4 34-38l-15-3q-4 20-26 24Z" fill="#c9b48f"/><path d="M202 352q-5-14 0-22 2-4 5 0l1 8 1-13q3-5 6 0l0 13 3-11q4-4 6 1l-2 13 4-4q5-1 3 4-4 12-12 15Z" fill="#f3bd9c"/>
+<path d="M92 424c0-34 14-46 40-50h36c26 4 40 16 40 50Z" fill="#dccaa6"/><path d="M168 374c26 4 40 16 40 50h-34Z" fill="#c9b48f"/>
+<path d="M132 374h36l-14 40h-6Z" fill="#1f2030"/><path d="M137 358h26v16q-13 12-26 0Z" fill="#dc9f7f"/>
+<path d="M134 368 120 378l14 18 14-12ZM166 368l14 10-14 18-14-12Z" fill="#ece0c4" stroke="#b39d75" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M106 400h20v14h-20zM176 400h20v14h-20z" fill="none" stroke="#a8926a" stroke-width="2"/>
+<g id="head"><ellipse cx="120" cy="339" rx="6" ry="9" fill="#eeb08e"/><ellipse cx="180" cy="339" rx="6" ry="9" fill="#dc9f7f"/>
+<path d="M122 320q0-14 28-14t28 14v24q0 27-28 27t-28-27Z" fill="#f6c7a8"/><path d="M164 307q14 3 14 13v24q0 27-28 27 20-8 20-34Z" fill="#eeb08e"/>
+<path d="M121 334v-18q2-15 16-17 14-3 28 0 13 3 14 17v18q-4-4-4-14-6-5-25-5t-25 5q0 10-4 14Z" fill="#9a6238"/><path d="M121 334v-15l5-3q0 13-5 18ZM179 334v-15l-5-3q0 13 5 18Z" fill="#b9a591"/>
+<path d="M127 346q2 27 23 28 21-1 23-28-3 7-9 7-14-7-28 0-6 0-9-7Z" fill="#c26a2e"/><path d="M148 338q-5 9 3 9" fill="none" stroke="#cf8b69" stroke-width="2.5" stroke-linecap="round"/>
+<g id="face"></g></g></g>
+<g transform="translate(0 34)"><path d="M98 388h104l-9 46q-1 6-8 6h-70q-7 0-8-6Z" fill="#d79a4a"/><path d="M160 388h42l-9 46q-1 6-8 6h-32Z" fill="#b1752f"/><path d="M104 404h92M107 420h86" stroke="#8a5620" stroke-width="3"/><path d="M92 382h116v12H92z" fill="#8a5620"/>
+</g><g id="sack"><path d="M92 424l-10 12" stroke="#1c1740" stroke-width="3"/><g transform="rotate(-6 72 448)"><path d="M50 434h40v34H50z" fill="#274690"/><path d="M50 434h7v34h-7z" fill="#1b3170"/><path d="M57 463h33v5H57z" fill="#fffdf6"/><path d="M63 441h20v4H63zM63 449h14v3H63z" fill="#ffc629"/></g></g>
+</svg></div>
+<div id="alt" aria-label="Höjd">0 m</div>
+<main><section id="card" aria-live="polite"></section></main>
+<script src="data.js"></script>
+<script>{
+const $=s=>document.querySelector(s),card=$('#card'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const SECS=25,M=125,TIERS=[['Drop-in',10,'🚪'],['Infomöte',20,'📋'],['Studieplan',35,'🧭'],['Behörig',55,'✅'],['Antagen',80,'🎓'],['Drömjobbet',100,'🌟']];
+const FIRED='Sparken från EBG';
+const MARKS=[[2000,'Öppet hus'],[8000,'Gymnasievalet'],[15000,'Nationella proven'],[25000,'Högskoleprovet'],[35000,'Sista ansökningsdag'],[50000,'Antagningsbeskedet'],[65000,'Första terminen'],[80000,'Examen'],[100000,'Karriärens topp']];
+const fmt=n=>Math.round(n).toLocaleString('sv-SE')+' m';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Sparat */
+const load=()=>{try{return JSON.parse(localStorage.hogdjur)||{}}catch{return{}}};
+let store=load();const save=()=>{try{localStorage.hogdjur=JSON.stringify(store)}catch{}};
+
+/* Svarsjämförelse */
+const norm=s=>s.toLowerCase().trim().replace(/^(en|ett|the)\s+/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const r=[i];for(let j=1;j<=b.length;j++)r[j]=Math.min(p[j]+1,r[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=r}return p[b.length]};
+const names=(q,t)=>q.t[t].split(',').filter(Boolean).map(a=>a.split('=')[0]);
+function match(q,text){
+  const g=norm(text);if(!g)return null;
+  const all=[];q.t.forEach((r,tier)=>r.split(',').filter(Boolean).forEach(a=>{const v=a.split('=');v.forEach(x=>all.push({k:norm(x),name:v[0],tier}))}));
+  let hit=all.find(a=>a.k===g);if(hit||q.exact)return hit||null;
+  for(const e of['arna','erna','orna','ar','er','or','en','et','n','r'])if(g.endsWith(e)&&(hit=all.find(a=>a.k===g.slice(0,-e.length)&&a.k.length>2)))return hit;
+  const max=g.length>=9?2:g.length>=5?1:0;if(!max)return null;
+  const near=all.filter(a=>a.k[0]===g[0]&&Math.abs(a.k.length-g.length)<=max).map(a=>({...a,d:dist(a.k,g)})).filter(a=>a.d<=max).sort((a,b)=>a.d-b.d);
+  return near[0]&&(!near[1]||near[1].d>near[0].d||near[1].name===near[0].name)?near[0]:null}
+
+/* Dagens frågor: på den egna webbplatsen filen days/ÅÅÅÅ-MM-DD.json, i Claude databasdokumentet days/ÅÅÅÅ-MM-DD. Går de inte att hämta används reservfrågorna nedan. */
+const iso=d=>new Date(Date.UTC(2026,11,22)+d*864e5).toISOString().slice(0,10);
+const okDay=x=>Array.isArray(x?.questions)&&x.questions.length===7&&x.questions.every(q=>typeof q?.q==='string'&&Array.isArray(q.t)&&q.t.length===6&&q.t.every(t=>typeof t==='string'));
+const copy=x=>JSON.parse(JSON.stringify(x));
+const dbase=(async()=>{try{return await window.claude?.use?.('db')||null}catch{return null}})();
+const fetched={};
+const fetchDay=d=>fetched[d]??=(async()=>{if(!window.claude){const r=await fetch('days/'+iso(d)+'.json',{cache:'no-cache'}),v=r.ok?await r.json():null;return okDay(v)?v.questions:null}
+  const db=await dbase;if(!db)return null;const s=await db.doc('days/'+iso(d)).get();const v=s.exists?s.data():null;return okDay(v)?copy(v.questions):null})().catch(()=>null).then(v=>{if(!v)delete fetched[d];return v});
+const within=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms,null))]);
+/* Reserv: grundfrågorna plus varianter per begynnelsebokstav */
+const POOL=[...QUESTIONS];
+for(const q of QUESTIONS){if(/börjar på|låt av|regent|Pixar|Lindgren|godis/.test(q.q))continue;
+  for(const L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'){const t=q.t.map(r=>r.split(',').filter(a=>a[0].toUpperCase()===L).map(a=>a.split('=').filter(x=>x[0].toUpperCase()===L).join('=')).join(','));
+    if(t.join().split(',').filter(Boolean).length>=9&&t.filter(Boolean).length>=4)POOL.push({...q,q:q.q+', på bokstaven '+L,t})}}
+const today=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,22))/864e5)};
+const shuffle=(n,seed)=>{let s=seed>>>0;const r=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const daily=d=>{const n=Math.floor(POOL.length/7),c=Math.floor(d/n),i=d-c*n;return shuffle(POOL.length,c*7919+17).slice(i*7,i*7+7).map(x=>POOL[x])};
+
+/* Himlen */
+const stops=[[0,[121,203,224],[214,240,232]],[12000,[52,142,205],[150,212,232]],[35000,[30,66,150],[84,150,214]],[65000,[22,24,78],[58,66,150]],[100000,[10,8,38],[36,28,92]]];
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const PX=.062,world=$('#world'),ground=$('#ground'),things=[];
+$('#trees').innerHTML=[...Array(34).keys()].map(i=>{const x=i*37+(i*53%19),h=60+i*47%46,y=318-(i*31%16);return`<path d="M${x} ${y-h}l${h*.28} ${h}h${-h*.56}z" fill="#${i%2?'174a40':'20655a'}"/>`}).join('');
+const cloud='<svg width="240" height="110" viewBox="0 -20 240 110"><path d="M30 80a28 28 0 0 1 6-54 44 44 0 0 1 80-8 34 34 0 0 1 58 16 24 24 0 0 1 32 46Z" fill="#fff"/><path d="M30 80a28 28 0 0 1-22-20q60 14 206 0a24 24 0 0 1-18 20Z" fill="#cfe6f0"/></svg>';
+const add=(alt,x,html,cls)=>{const e=document.createElement('div');e.innerHTML=html;if(cls)e.className=cls;world.append(e);things.push({alt,x,e})};
+[[1500,.62],[3200,.86],[4300,.42],[5600,.7],[7200,.1],[7900,.88],[9800,.5],[12600,.78],[14500,.3]].forEach(([a,x])=>add(a,x,cloud));
+add(11500,.45,'<svg width="150" height="60" viewBox="0 0 150 60"><path d="M8 30q4-10 24-10h84q24 0 28 10-4 10-28 10H30Q12 40 8 30Z" fill="#fff"/><path d="M12 24 2 4h14l16 18ZM60 34 40 58h14l36-24Z" fill="#d92b2b"/><path d="M118 24h12l6 5h-18Z" fill="#274690"/></svg>');
+add(35000,.56,'<svg width="70" height="130" viewBox="0 0 70 130"><circle cx="35" cy="35" r="33" fill="#fffdf6"/><path d="M50 6a33 33 0 0 1-20 61 40 40 0 0 0 20-61Z" fill="#cfd6ee"/><path d="M35 68v40" stroke="#fff" stroke-width="2"/><path d="M26 106h18v16H26z" fill="#ffc629"/></svg>');
+[[78000,.5],[83000,.9],[86000,.2]].forEach(([a,x])=>add(a,x,'<svg width="140" height="70" viewBox="0 0 140 70"><path d="M16 60 136 4 22 68Z" fill="#ffe9a8"/><circle cx="18" cy="63" r="7" fill="#fff"/></svg>'));
+add(98500,.44,'<svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="90" r="88" fill="#fff3c9"/><path d="M130 12a88 88 0 0 1-70 160 100 100 0 0 0 70-160Z" fill="#e6d39a"/><g fill="#e6d39a"><circle cx="60" cy="60" r="15"/><circle cx="46" cy="110" r="9"/><circle cx="92" cy="104" r="12"/></g></svg>');
+MARKS.forEach(([a,n])=>add(a,null,esc(n)+' '+fmt(a),'mark'));
+const cv=$('#stars');function stars(){cv.width=innerWidth;cv.height=innerHeight;const c=cv.getContext('2d');c.fillStyle='#fff';for(let i=0;i<150;i++){c.globalAlpha=.4+i%6/10;c.beginPath();c.arc(i*7919%997/997*cv.width,i*6151%991/991*cv.height,i%9?1.2:2.4,0,7);c.fill()}}
+let cur=0,goal=0,raf=0;
+function draw(){
+  let i=1;while(i<stops.length-1&&cur>stops[i][0])i++;
+  const a=stops[i-1],b=stops[i],t=Math.min(1,Math.max(0,(cur-a[0])/(b[0]-a[0])));
+  $('#sky').style.background=`linear-gradient(rgb(${mix(a[1],b[1],t)}),rgb(${mix(a[2],b[2],t)}))`;
+  cv.style.opacity=Math.min(1,Math.max(0,(cur-30000)/35000));
+  const W=innerWidth,H=innerHeight,w=W>760;
+  ground.style.transform=`translateY(${H*.54+cur*PX}px)`;
+  for(const o of things){const y=H*.45-(o.alt-cur)*PX,on=y>-220&&y<H+60;o.e.style.visibility=on?'visible':'hidden';if(on)o.e.style.transform=`translate(${o.x==null?(w?Math.max(W*.04,16)+460:12):o.x*W}px,${y}px)`}
+  $('#alt').textContent=fmt(cur)}
+function tick(){cur+=(goal-cur)*.035;if(Math.abs(goal-cur)<15){cur=goal;raf=0}else raf=requestAnimationFrame(tick);draw()}
+function fly(m){goal=m;if(calm){cur=m;draw()}else if(!raf)raf=requestAnimationFrame(tick)}
+addEventListener('resize',()=>{stars();draw()});
+
+/* Mikaels miner: ögon, bryn, mun */
+const eyes=(dx=1,dy=0,ry=6)=>[138,162].map(x=>`<ellipse cx="${x}" cy="333" rx="5.5" ry="${ry}" fill="#fff"/><circle cx="${x+dx}" cy="${333+dy}" r="${Math.min(3.2,ry-1)}" fill="#33475a"/>`).join('');
+const line=(d,c='#8a5128',w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const lips=d=>line(d,'#5b2413',2.6),grin=(w,h)=>`<path d="M${150-w} 354q${w} 4 ${2*w} 0-1 ${h}-${w} ${h}t-${w}-${h}Z" fill="#5b1a1a"/><path d="M${150-w} 354q${w} 4 ${2*w} 0l-1 3.5q${1-w} 3 ${2-2*w} 0Z" fill="#fff"/>`;
+const star=x=>`<path d="M${x} 325l2.4 5.2 5.6.7-4.1 3.9 1 5.6-4.9-2.7-4.9 2.7 1-5.6-4.1-3.9 5.6-.7Z" fill="#ffc629" stroke="#b97a00" stroke-width="1"/>`;
+const FACES={
+ glad:eyes()+line('M131 325q6-4 13-1M156 324q7-3 13 1')+'<path d="M139 356q11 9 22 0-2 8-11 8t-11-8Z" fill="#fff"/>',
+ funderar:eyes(-2.2,-2)+line('M131 322q6-4 13-1M156 325q7-2 13 0')+lips('M145 358q5-2 10 0'),
+ tveksam:eyes(0,0,4.5)+line('M131 327l13 1M156 321q7-5 13 0')+lips('M142 360q8-6 16-2'),
+ ledsen:eyes(0,2)+line('M131 327q6-1 12-6M157 321q6 5 12 6')+lips('M141 362q9-9 18 0')+'<path d="M172 338q5 8 0 10-5-2 0-10Z" fill="#6cc3ea"/>',
+ bitter:eyes(-2.4,.5,3.6)+line('M130 325l14 6M170 325l-14 6','#8a5128',3.8)+line('M148 325v5M152 325v5','#cf8b69',1.8)+lips('M140 363q3-8 11-7 6 0 9 4'),
+ t0:eyes(0,0,4)+line('M131 326h13M156 326h13')+lips('M142 358h16'),
+ t1:eyes()+line('M131 325q6-3 13 0M156 325q7-3 13 0')+lips('M142 357q8 4 16 0'),
+ t2:eyes()+line('M131 324q6-4 13-1M156 323q7-3 13 1')+'<path d="M139 356q11 9 22 0-2 8-11 8t-11-8Z" fill="#fff"/>',
+ t3:eyes(0,-.5,6.5)+line('M130 321q7-5 14-1M156 320q7-4 14 1')+grin(11,11),
+ t4:line('M132 335q6-8 12 0M156 335q6-8 12 0','#33475a',3.4)+line('M130 322q7-5 14-1M156 321q7-4 14 1')+grin(13,14),
+ t5:star(138)+star(162)+line('M129 319q7-5 14-2M157 317q7-3 14 2')+grin(14,16)};
+const face=f=>{$('#face').innerHTML=FACES[f]};let calmDown=0;
+
+/* Spelet */
+let G=null,clock=0;
+const height=g=>g.res.reduce((s,r)=>s+r.p,0)*M;
+const keep=()=>{if(G.daily){store.run={day:G.day,qs:G.qs,res:G.res,bag:G.bag};save()}};
+const show=(h,tall)=>{card.innerHTML=h;card.className=tall?'tall':'';card.scrollTop=0};
+function home(){
+  clearInterval(clock);clearTimeout(calmDown);face('glad');G=null;$('#sack').style.display='';
+  const d=today(),run=store.run?.day===d&&okDay({questions:store.run.qs})?store.run:null,done=run?.res.length===7;fly(done?height(run):0);
+  show(`<h1>Mikaels luft tur</h1><p>Sju frågor med många rätta svar. Ju ovanligare svar du skriver, desto högre flyger studievägledaren Mikael.</p>
+  <div class="lv">${TIERS.map(t=>`<span>${t[0]}</span><i style="width:${t[1]}%"></i><span>${fmt(t[1]*M)}</span>`).join('')}<span class="fired">${FIRED}</span><span>0 m</span></div>
+  <div class="row"><button id="go">${done?'Se dagens resultat':run?.res.length?'Fortsätt dagens lufttur':'Dagens lufttur'}</button><button class="b" id="fri">Provplugga</button></div>
+  ${store.best?`<p class="hint">Högsta lufttur: ${fmt(store.best)}. Dagar i rad: ${store.last>=d-1?store.streak:0}.</p>`:''}`);
+  if(!run)fetchDay(d);
+  $('#go').onclick=async e=>{const b=e.currentTarget;let qs=run?.qs;
+    if(!qs){b.disabled=true;b.textContent='Hämtar dagens frågor';qs=await within(fetchDay(d),8000)||daily(d);if(!b.isConnected)return}
+    G={daily:true,day:d,qs,res:run?run.res:[],bag:run?run.bag:true};if(done)end();else{keep();ask()}};
+  $('#fri').onclick=practice}
+function practice(){G={qs:shuffle(POOL.length,Math.random()*1e9).slice(0,7).map(x=>POOL[x]),res:[],bag:true};fly(0);ask()}
+function ask(){
+  const q=G.qs[G.res.length],tried=[];face('funderar');let armed=false;fly(height(G));$('#sack').style.display=G.bag?'':'none';
+  show(`<div class="top"><span>Fråga ${G.res.length+1} av 7</span><span id="sec">${SECS} s</span></div><div class="bar"><i></i></div>
+  <h2>${esc(q.q)}</h2>${q.hint?`<p class="hint">${esc(q.hint)}</p>`:''}
+  <form><input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="Ditt svar" placeholder="Skriv ett svar" maxlength="60">
+  <p id="msg" role="status"></p>${G.bag?`<button type="button" class="b" id="bag" aria-pressed="false">Släng kurskatalogen: dubbel höjd, men bara från nivån Behörig och uppåt. Annars 0 m. En gång per lufttur.</button>`:''}
+  <div class="row"><button>Svara</button></div></form>`);
+  const inp=$('#answer'),until=performance.now()+SECS*1000,bar=$('.bar i');inp.focus({preventScroll:true});
+  if($('#bag'))$('#bag').onclick=e=>{armed=!armed;e.currentTarget.setAttribute('aria-pressed',armed);inp.focus()};
+  const finish=hit=>{clearInterval(clock);clearTimeout(calmDown);const base=hit?TIERS[hit.tier][1]:0,p=armed?(hit&&hit.tier>=3?base*2:0):base;
+    if(armed)G.bag=false;G.res.push({q:q.q,a:hit?.name||null,tier:hit?hit.tier:-1,p,bag:armed,tried});keep();reveal(q)};
+  $('form').onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;const hit=match(q,v);if(hit)return finish(hit);
+    tried.push(v);face('tveksam');clearTimeout(calmDown);calmDown=setTimeout(()=>face('funderar'),1800);$('#msg').textContent=`”${v}” står inte i Mikaels papper. Försök igen!`;inp.select();inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake')};
+  clearInterval(clock);clock=setInterval(()=>{const l=Math.max(0,until-performance.now());bar.style.transform=`scaleX(${l/SECS/1000})`;$('#sec').textContent=Math.ceil(l/1000)+' s';if(!l)finish(null)},100)}
+function reveal(q){
+  const r=G.res.at(-1),t=TIERS[r.tier],top=[5,4,3].flatMap(i=>names(q,i).sort(()=>Math.random()-.5)).filter(n=>n!==r.a).slice(0,4),last=G.res.length===7;face(r.p?'t'+r.tier:r.a?'ledsen':'bitter');
+  fly(height(G));$('#sack').style.display=G.bag?'':'none';
+  show(`<svg class="pic" viewBox="110 298 80 78" aria-hidden="true"><use href="#head"/></svg><div class="top"><span>${r.a?esc(r.a):'Tiden tog slut'}</span></div><p class="big"${t?'':' style="font-size:32px"'}>${t?t[0]:FIRED}</p>
+  <p><b>+${fmt(r.p*M)}</b>${r.bag?(r.p?' med kurskatalogen slängd':'. Kurskatalogen gick förlorad'):''}</p>
+  <p>Ovanliga svar: ${top.map(esc).join(', ')}.</p>
+  <div class="row"><button id="next">${last?'Se resultatet':'Nästa fråga'}</button></div>`);
+  $('#next').onclick=last?end:ask;$('#next').focus({preventScroll:true})}
+function end(){
+  const h=height(G),d=G.day;face(h>=70000?'t5':h>=50000?'t4':h>=30000?'t3':h>=15000?'t2':h?'t1':'bitter');
+  if(G.daily&&store.last!==d){store.streak=store.last===d-1?(store.streak||0)+1:1;store.last=d;store.best=Math.max(store.best||0,h);save()}
+  fly(h);const past=MARKS.filter(m=>m[0]<=h).at(-1);
+  const text=`Mikaels luft tur ${G.daily?'#'+(d+1):'övning'}: ${fmt(h)}\n${G.res.map(r=>(TIERS[r.tier]?.[2]||'📦')+(r.bag&&r.p?'×2':'')).join(' ')}`;
+  show(`<div class="top"><span>${G.daily?'Dagens lufttur':'Övningstur'}</span>${G.daily?`<span>Dagar i rad: ${store.streak}</span>`:''}</div><p class="big">${fmt(h)}</p>
+  <p>${past?`Mikael tog sig förbi ${esc(past[1])} på ${fmt(past[0])}.`:'Mikael kom knappt över trädtopparna.'}</p>
+  <div class="row"><button id="copy">Kopiera resultat</button><button class="b" id="again">${G.daily?'Provplugga':'Plugga mer'}</button><button class="b" id="back">Start</button></div>
+  <ol>${G.res.map(r=>`<li><b>${r.a?esc(r.a):FIRED}</b><span>${fmt(r.p*M)}</span><small>${esc(r.q)}${r.tried.length?'. Ej godkänt: '+r.tried.map(esc).join(', '):''}</small></li>`).join('')}</ol>`,true);
+  $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text);b.textContent='Kopierat'}catch{b.textContent='Kunde inte kopiera'}};
+  $('#again').onclick=practice;$('#back').onclick=home}
+stars();draw();home();
+}</script></body></html>
